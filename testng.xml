@@ -1,0 +1,23 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Automation Suite">
+
+    <test name="KRCE Tests">
+        <classes>
+            <class name="com.krce.testcase1"/>
+            <class name="com.krce.testcase2"/>
+        </classes>
+    </test>
+
+</suite>
+        <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Suite" preserve-order="true">
+
+<test name="All Tests">
+    <classes>
+        <class name="com.krce.testcase3"/>
+    </classes>
+</test>
+
+</suite>

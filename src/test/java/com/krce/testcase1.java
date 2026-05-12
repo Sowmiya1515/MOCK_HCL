@@ -13,9 +13,9 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 public class testcase1 extends BaseTest {
-    @Test(priority = 1)
+    @Test
     public void verifySuccessfulLogin() {
-        driver.get(loginurl);
+        driver.get( "https://rahulshettyacademy.com/client");
         driver.findElement(By.id("userEmail")).sendKeys("rahul123@gmail.com");
         driver.findElement(By.id("userPassword")).sendKeys("Rahul@123");
         driver.findElement(By.id("login")).click();
@@ -24,9 +24,9 @@ public class testcase1 extends BaseTest {
         System.out.println("Successful Login Test Passed");
     }
 
-    @Test(priority = 2)
+    @Test
     public void verifyLoginFailure() {
-        driver.get(loginurl);
+        driver.get("https://rahulshettyacademy.com/client");
         driver.findElement(By.id("userEmail")).sendKeys("rahul123@gmail.com");
         driver.findElement(By.id("userPassword")).sendKeys("wrongpassword");
         driver.findElement(By.id("login")).click();
@@ -34,22 +34,23 @@ public class testcase1 extends BaseTest {
         Assert.assertEquals(errorMessage.getText(), "Incorrect email or password.");
         System.out.println("Invalid Login Test Passed");
     }
-    @Test(priority = 3)
+    @Test
     public void verifyLogout() {
-        driver.get(loginurl);
+        driver.get("https://rahulshettyacademy.com/client");
         driver.findElement(By.id("userEmail")).sendKeys("rahul123@gmail.com");
         driver.findElement(By.id("userPassword")).sendKeys("Rahul@123");
         driver.findElement(By.id("login")).click();
         wait.until(ExpectedConditions.urlContains("dashboard"));
         WebElement logoutButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[contains(text(),'Sign Out')]")));
         logoutButton.click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("userEmail")));
+        wait.until(ExpectedConditions.urlContains("login"));
+        Assert.assertTrue(driver.getCurrentUrl().contains("login"));
         Assert.assertTrue(driver.findElement(By.id("userEmail")).isDisplayed());
-        System.out.println("Logout Test Passed");
+        System.out.println("Logout Test Passed - Redirected to Login Page Successfully");
     }
-    @Test(priority = 4)
+    @Test
     public void verifyEmptyFieldsValidation() {
-        driver.get(loginurl);
+        driver.get("https://rahulshettyacademy.com/client");
         driver.findElement(By.id("login")).click();
         WebElement validationMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[contains(text(),'Email is required')]")));
         Assert.assertTrue(validationMessage.isDisplayed());
